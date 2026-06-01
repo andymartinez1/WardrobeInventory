@@ -1,5 +1,9 @@
 <Solution>
+  <Project Path="src/WardrobeInventory.Data/WardrobeInventory.Data.csproj" />
+  <Project Path="src/WardrobeInventory.Entities/WardrobeInventory.Entities.csproj" />
+  <Project Path="src/WardrobeInventory.ServiceContracts/WardrobeInventory.ServiceContracts.csproj" />
+  <Project Path="src/WardrobeInventory.Services/WardrobeInventory.Services.csproj" />
+  <Project Path="src/WardrobeInventory.Web/WardrobeInventory.Web.csproj" />
   <Project Path="tests/WardrobeInventory.IntegrationTests/WardrobeInventory.IntegrationTests.csproj" />
   <Project Path="tests/WardrobeInventory.UnitTests/WardrobeInventory.UnitTests.csproj" />
-  <Project Path="src/WardrobeInventory/WardrobeInventory.csproj" />
 </Solution>

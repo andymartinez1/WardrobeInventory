@@ -25,6 +25,6 @@
     <Using Include="NUnit.Framework" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\WardrobeInventory\WardrobeInventory.csproj" />
+    <ProjectReference Include="..\..\src\WardrobeInventory.Web\WardrobeInventory.Web.csproj" />
   </ItemGroup>
 </Project>
