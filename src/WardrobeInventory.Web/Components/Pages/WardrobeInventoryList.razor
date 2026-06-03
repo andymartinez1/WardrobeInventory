@@ -1,6 +1,5 @@
 ﻿@page "/"
 @page "/WardrobeInventoryList"
-@using Microsoft.AspNetCore.Components.QuickGrid
 @using WardrobeInventory.Components.WardrobeComponents
 @inject NavigationManager NavigationManager
 @rendermode InteractiveServer
@@ -16,134 +15,105 @@
 else
 {
     <div class="card mb-3 custom-card">
-        <div class="card-header d-flex flex-row">
-            <h3 class="flex-fill">Wardrobe Inventory</h3>
-            <input type="search" class="form-control-sm m-1" @bind="_categorySearch" @bind:event="oninput"
-                   placeholder="Search by category" autofocus="autofocus"/>
-            <div class="px-1">
-                <select class="form-select" @onchange="OnPageSizeChanged">
-                    <option value="5">5</option>
-                    <option value="10">10</option>
-                    <option value="25">25</option>
-                    <option value="50">50</option>
-                </select>
-            </div>
+        <div class="card-header d-flex flex-row align-items-center">
+            <h3 class="flex-fill mb-0">Wardrobe Inventory</h3>
             <AddClothingItemModalComponent ClothingCategory="@_categories"
-                                           Add="AddClothingItem"></AddClothingItemModalComponent>
+                                           Add="AddClothingItem"/>
         </div>
-        <div class="card-body pb-2 px-0 mb-0">
-            <QuickGrid @ref="clothingItemGrid" Items="Items" ItemKey="x => x.Id"
-                       Class="table table-hover"
-                       Pagination="pagination">
-                <TemplateColumn Title="" Context="item" Align="Align.Center">
-                    <img src="@item.ImagePath" alt="" style="width: 5rem; height: 5rem"/>
-                </TemplateColumn>
-                <PropertyColumn Property="i => i.Name" Sortable="true" Align="Align.Center">
-                </PropertyColumn>
-                <PropertyColumn Property="i => i.Category" Sortable="true" Align="Align.Center"></PropertyColumn>
-                <PropertyColumn Property="i => i.Brand" Sortable="true" Align="Align.Center"></PropertyColumn>
-                <TemplateColumn Title="Size" Context="item" Align="Align.Center">
-                    @if (item.Category == ClothingCategory.Sneakers || item.Category == ClothingCategory.Boots)
+        <div class="card-body p-0">
+            <Grid TItem="ClothingItem"
+                  Data="@_allItems"
+                  AllowFiltering="true"
+                  AllowSorting="true"
+                  AllowPaging="true"
+                  PageSize="10"
+                  Class="table table-hover mb-0"
+                  Responsive="true">
+
+                <GridColumn TItem="ClothingItem" HeaderText="" Filterable="false" Sortable="false"
+                            TextAlignment="Alignment.Center">
+                    <img src="@context.ImagePath" alt="" style="width: 5rem; height: 5rem"/>
+                </GridColumn>
+
+                <GridColumn TItem="ClothingItem" HeaderText="Name" PropertyName="Name"
+                            SortKeySelector="item => item.Name" TextAlignment="Alignment.Center">
+                    @context.Name
+                </GridColumn>
+
+                <GridColumn TItem="ClothingItem" HeaderText="Category" PropertyName="Category"
+                            SortKeySelector="item => item.Category.ToString()" TextAlignment="Alignment.Center">
+                    @context.Category
+                </GridColumn>
+
+                <GridColumn TItem="ClothingItem" HeaderText="Brand" PropertyName="Brand"
+                            SortKeySelector="item => item.Brand" TextAlignment="Alignment.Center">
+                    @context.Brand
+                </GridColumn>
+
+                <GridColumn TItem="ClothingItem" HeaderText="Size" Filterable="false" Sortable="false"
+                            TextAlignment="Alignment.Center">
+                    @if (context.Category == ClothingCategory.Sneakers || context.Category == ClothingCategory.Boots)
                     {
-                        @item.ShoeSize
+                        @context.ShoeSize
                     }
-                    else if (item.Category == ClothingCategory.Jeans)
+                    else if (context.Category == ClothingCategory.Jeans)
                     {
-                        @($"{item.JeansWaist}/{item.JeansInseam}")
+                        @($"{context.JeansWaist}/{context.JeansInseam}")
                     }
                     else
                     {
-                        @item.ShirtSize
+                        @context.ShirtSize
                     }
-                </TemplateColumn>
-                <PropertyColumn Property="i => i.Color" Sortable="true" Align="Align.Center"></PropertyColumn>
-                <TemplateColumn Title="Actions" Align="Align.Center" Context="item">
+                </GridColumn>
+
+                <GridColumn TItem="ClothingItem" HeaderText="Color" PropertyName="Color"
+                            SortKeySelector="item => item.Color" TextAlignment="Alignment.Center">
+                    @context.Color
+                </GridColumn>
+
+                <GridColumn TItem="ClothingItem" HeaderText="Actions" Filterable="false" Sortable="false"
+                            TextAlignment="Alignment.Center">
                     <EditClothingItemModalComponent ClothingCategory="@_categories"
                                                     Edit="EditClothingItem"
-                                                    ClothingItem="item"></EditClothingItemModalComponent>
+                                                    ClothingItem="@context"/>
                     <DeleteClothingItemModalComponent
-                        Delete="async () => await DeleteClothingItem(item.Id)"></DeleteClothingItemModalComponent>
-                </TemplateColumn>
-            </QuickGrid>
-        </div>
-        <div class="card-footer">
-            <Paginator State="pagination"/>
+                        Delete="async () => await DeleteClothingItem(context.Id)"/>
+                </GridColumn>
+
+            </Grid>
         </div>
     </div>
 }
 
 @code {
     [Inject] public IClothingItemService ClothingItemService { get; set; }
-    public bool IsLoading { get; set; } = true;
-    private readonly PaginationState pagination = new() { ItemsPerPage = 5 };
+    private bool IsLoading { get; set; } = true;
 
-    private QuickGrid<ClothingItem> clothingItemGrid;
-    private string _categorySearch = string.Empty;
-    private List<string> _categories;
+    private List<string> _categories = new();
     private List<ClothingItem> _allItems = new();
-
-    private IQueryable<ClothingItem> Items
-    {
-        get
-        {
-            var result = _allItems.AsQueryable();
-            if (!string.IsNullOrEmpty(_categorySearch))
-            {
-                result = result.Where(c => c.Category.ToString().Contains(_categorySearch, StringComparison.OrdinalIgnoreCase));
-            }
-
-            return result;
-        }
-        set;
-    }
 
     protected override async Task OnInitializedAsync()
     {
-        _allItems = await LoadClothingItems();
-
-        _categories = GetCategoryList();
-
-        Items = _allItems.AsQueryable();
-
+        _allItems = await ClothingItemService.GetAllClothingItemsAsync();
+        _categories = ClothingItemService.GetClothingCategories();
         IsLoading = false;
-    }
-
-    private async Task<List<ClothingItem>> LoadClothingItems()
-    {
-        return await ClothingItemService.GetAllClothingItemsAsync();
-    }
-
-    private void OnPageSizeChanged(ChangeEventArgs args)
-    {
-        if (args.Value != null)
-        {
-            pagination.ItemsPerPage = int.Parse((string)args.Value);
-        }
     }
 
     private async Task DeleteClothingItem(int id)
     {
         await ClothingItemService.DeleteClothingItemAsync(id);
-
         NavigationManager.NavigateTo("/", true);
-    }
-
-    private List<string> GetCategoryList()
-    {
-        return _categories = ClothingItemService.GetClothingCategories();
     }
 
     private async Task AddClothingItem(ClothingItem clothingItem)
     {
         await ClothingItemService.AddClothingItemAsync(clothingItem);
-
         NavigationManager.NavigateTo("/", true);
     }
 
     private async Task EditClothingItem(ClothingItem clothingItem)
     {
         await ClothingItemService.UpdateClothingItemAsync(clothingItem);
-
         NavigationManager.NavigateTo("/", true);
     }
 
