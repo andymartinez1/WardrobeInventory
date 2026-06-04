@@ -9,17 +9,13 @@
 
 html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    min-height: 100vh;
 }
 
 body {
-    height: 100vh;
     width: 85vw;
     margin: 0 auto !important;
     background: no-repeat center fixed linear-gradient(135deg, var(--color-green), var(--color-gold), var(--color-copper));
-}
-
-main {
-    margin-bottom: 3rem;
 }
 
 h1 {
@@ -79,8 +75,8 @@ a, .btn-link {
     border-color: #929292;
 }
 
-:global .form-label{
- text-align: center;
+:global .form-label {
+    text-align: center;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
