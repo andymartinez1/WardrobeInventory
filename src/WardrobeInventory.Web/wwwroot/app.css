@@ -87,6 +87,10 @@ a, .btn-link {
     text-align: start;
 }
 
+.w-10 {
+    width: 10%;
+}
+
 @media (max-width: 576px) {
     .table-custom td, .table-custom th {
         padding: .35rem .4rem;

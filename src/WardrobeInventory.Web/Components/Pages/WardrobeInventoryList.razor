@@ -31,27 +31,30 @@ else
                   Responsive="true">
 
                 <GridColumn TItem="ClothingItem" HeaderText="" Filterable="false" Sortable="false"
-                            TextAlignment="Alignment.Center">
+                            TextAlignment="Alignment.Center" HeaderTextAlignment="Alignment.Center">
                     <img src="@context.ImagePath" alt="" style="width: 5rem; height: 5rem"/>
                 </GridColumn>
 
                 <GridColumn TItem="ClothingItem" HeaderText="Name" PropertyName="Name"
-                            SortKeySelector="item => item.Name" TextAlignment="Alignment.Center">
+                            SortKeySelector="item => item.Name" TextAlignment="Alignment.Center"
+                            HeaderTextAlignment="Alignment.Center">
                     @context.Name
                 </GridColumn>
 
                 <GridColumn TItem="ClothingItem" HeaderText="Category" PropertyName="Category"
-                            SortKeySelector="item => item.Category.ToString()" TextAlignment="Alignment.Center">
+                            SortKeySelector="item => item.Category.ToString()" TextAlignment="Alignment.Center"
+                            HeaderTextAlignment="Alignment.Center">
                     @context.Category
                 </GridColumn>
 
                 <GridColumn TItem="ClothingItem" HeaderText="Brand" PropertyName="Brand"
-                            SortKeySelector="item => item.Brand" TextAlignment="Alignment.Center">
+                            SortKeySelector="item => item.Brand" TextAlignment="Alignment.Center"
+                            HeaderTextAlignment="Alignment.Center">
                     @context.Brand
                 </GridColumn>
 
                 <GridColumn TItem="ClothingItem" HeaderText="Size" Filterable="false" Sortable="false"
-                            TextAlignment="Alignment.Center">
+                            TextAlignment="Alignment.Center" HeaderTextAlignment="Alignment.Center">
                     @if (context.Category == ClothingCategory.Sneakers || context.Category == ClothingCategory.Boots)
                     {
                         @context.ShoeSize
@@ -67,12 +70,13 @@ else
                 </GridColumn>
 
                 <GridColumn TItem="ClothingItem" HeaderText="Color" PropertyName="Color"
-                            SortKeySelector="item => item.Color" TextAlignment="Alignment.Center">
+                            SortKeySelector="item => item.Color" TextAlignment="Alignment.Center"
+                            HeaderTextAlignment="Alignment.Center">
                     @context.Color
                 </GridColumn>
 
                 <GridColumn TItem="ClothingItem" HeaderText="Actions" Filterable="false" Sortable="false"
-                            TextAlignment="Alignment.Center">
+                            TextAlignment="Alignment.Center" HeaderTextAlignment="Alignment.Center" Class="w-10">
                     <EditClothingItemModalComponent ClothingCategory="@_categories"
                                                     Edit="EditClothingItem"
                                                     ClothingItem="@context"/>
