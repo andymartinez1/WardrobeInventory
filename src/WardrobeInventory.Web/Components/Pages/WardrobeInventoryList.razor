@@ -26,7 +26,7 @@ else
                   AllowFiltering="true"
                   AllowSorting="true"
                   AllowPaging="true"
-                  PageSize="10"
+                  PageSize="5"
                   Class="table table-hover mb-0"
                   Responsive="true">
 
@@ -122,3 +122,35 @@ else
     }
 
 }
+
+<style>
+    .pagination {
+        margin: 1rem 2rem;
+    }
+
+    .pagination .page-link {
+        color: var(--color-green);
+        border-color: var(--color-green);
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: var(--color-green);
+        border-color: var(--color-green);
+        color: #fff;
+    }
+
+    .pagination .page-link:hover {
+        background-color: var(--color-gold);
+        border-color: var(--color-gold);
+        color: #fff;
+    }
+
+    .pagination .page-item.disabled .page-link {
+        color: #aaa;
+        border-color: #ddd;
+    }
+
+    .bb-grid-pagination-text {
+        margin: auto 2rem;
+    }
+</style>
