@@ -1,18 +1,13 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using WardrobeInventory.Data;
 using WardrobeInventory.Models;
-using WardrobeInventory.Services;
+using WardrobeInventory.ServiceContracts;
 
 namespace WardrobeInventory.IntegrationTests;
 
 [TestFixture]
 public class ClothingItemIntegrationTests
 {
-    private WardrobeWebApplicationFactory<Program> _factory;
-    private IServiceScope _scope;
-    private IClothingItemService _service;
-    private WardrobeDbContext _context;
-
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
@@ -42,6 +37,11 @@ public class ClothingItemIntegrationTests
         _factory.Dispose();
     }
 
+    private WardrobeWebApplicationFactory<Program> _factory;
+    private IServiceScope _scope;
+    private IClothingItemService _service;
+    private WardrobeDbContext _context;
+
     [Test]
     public async Task AddAndRetrieveClothingItem_ShouldWorkInIntegratedEnvironment()
     {
@@ -51,7 +51,7 @@ public class ClothingItemIntegrationTests
             Name = "Integration Test Jacket",
             Category = ClothingCategory.Jackets,
             Brand = "Integration Brand",
-            Color = "Black",
+            Color = "Black"
         };
 
         // Act
@@ -72,7 +72,7 @@ public class ClothingItemIntegrationTests
             Name = "To Delete",
             Category = ClothingCategory.Shorts,
             Brand = "Brand",
-            Color = "Red",
+            Color = "Red"
         };
         await _service.AddClothingItemAsync(item);
         var addedItem = (await _service.GetAllClothingItemsAsync()).First();

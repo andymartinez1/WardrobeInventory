@@ -1,5 +1,6 @@
 using WardrobeInventory.Components;
 using WardrobeInventory.Data;
+using WardrobeInventory.ServiceContracts;
 using WardrobeInventory.Services;
 
 var builder = WebApplication.CreateBuilder(args);

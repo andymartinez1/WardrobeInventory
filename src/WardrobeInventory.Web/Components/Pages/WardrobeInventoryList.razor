@@ -1,6 +1,8 @@
 ﻿@page "/"
 @page "/WardrobeInventoryList"
 @using WardrobeInventory.Components.WardrobeComponents
+@using WardrobeInventory.ServiceContracts
+@using WardrobeInventory.ServiceContracts.DTOs
 @inject NavigationManager NavigationManager
 @rendermode InteractiveServer
 
@@ -94,7 +96,7 @@ else
     private bool IsLoading { get; set; } = true;
 
     private List<string> _categories = new();
-    private List<ClothingItem> _allItems = new();
+    private List<ClothingItemResponse> _allItems = new();
 
     protected override async Task OnInitializedAsync()
     {
@@ -109,13 +111,13 @@ else
         NavigationManager.NavigateTo("/", true);
     }
 
-    private async Task AddClothingItem(ClothingItem clothingItem)
+    private async Task AddClothingItem(AddClothingItemRequest clothingItem)
     {
         await ClothingItemService.AddClothingItemAsync(clothingItem);
         NavigationManager.NavigateTo("/", true);
     }
 
-    private async Task EditClothingItem(ClothingItem clothingItem)
+    private async Task EditClothingItem(UpdateClothingItemRequest clothingItem)
     {
         await ClothingItemService.UpdateClothingItemAsync(clothingItem);
         NavigationManager.NavigateTo("/", true);
