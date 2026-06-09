@@ -1,16 +1,17 @@
-﻿<Modal @ref="editModal" Title="Edit Clothing Item">
+﻿@using WardrobeInventory.ServiceContracts.DTOs
+<Modal @ref="editModal" Title="Edit Clothing Item">
     <BodyTemplate>
-        <EditForm Model="ClothingItem" OnValidSubmit="@HandleValidSubmit" FormName="editClothingItem">
+        <EditForm Model="_editRequest" OnValidSubmit="@HandleValidSubmit" FormName="editClothingItem">
             <DataAnnotationsValidator></DataAnnotationsValidator>
 
             <div class="form-group">
                 <label class="form-label">Name</label>
-                <InputText @bind-Value="ClothingItem.Name" class="form-control"></InputText>
-                <ValidationMessage For="() => ClothingItem.Name"></ValidationMessage>
+                <InputText @bind-Value="_editRequest.Name" class="form-control"></InputText>
+                <ValidationMessage For="() => _editRequest.Name"></ValidationMessage>
             </div>
             <div class="form-group">
                 <label class="form-label">Category</label>
-                <InputSelect @bind-Value="ClothingItem.Category" class="form-control">
+                <InputSelect @bind-Value="_editRequest.Category" class="form-control">
                     @foreach (var category in Enum.GetValues(typeof(ClothingCategory)))
                     {
                         <option value="@category">@category</option>
@@ -19,25 +20,25 @@
             </div>
             <div class="form-group">
                 <label class="form-label">Brand</label>
-                <InputText @bind-Value="ClothingItem.Brand" class="form-control"></InputText>
-                <ValidationMessage For="() => ClothingItem.Brand"></ValidationMessage>
+                <InputText @bind-Value="_editRequest.Brand" class="form-control"></InputText>
+                <ValidationMessage For="() => _editRequest.Brand"></ValidationMessage>
             </div>
-            @if (ClothingItem.Category == Models.ClothingCategory.Sneakers || ClothingItem.Category == Models.ClothingCategory.Boots)
+            @if (_editRequest.Category == Models.ClothingCategory.Sneakers || _editRequest.Category == Models.ClothingCategory.Boots)
             {
                 <label for="sizeFormInput">Shoe Size</label>
-                <InputNumber @bind-Value="ClothingItem.ShoeSize" class="form-control"></InputNumber>
+                <InputNumber @bind-Value="_editRequest.ShoeSize" class="form-control"></InputNumber>
             }
-            else if (ClothingItem.Category == Models.ClothingCategory.Jeans)
+            else if (_editRequest.Category == Models.ClothingCategory.Jeans)
             {
                 <label for="sizeFormInput">Jean Waist Size</label>
-                <InputNumber @bind-Value="ClothingItem.JeansWaist" class="form-control"></InputNumber>
+                <InputNumber @bind-Value="_editRequest.JeansWaist" class="form-control"></InputNumber>
                 <label for="sizeFormInput">Jean Inseam Size</label>
-                <InputNumber @bind-Value="ClothingItem.JeansInseam" class="form-control"></InputNumber>
+                <InputNumber @bind-Value="_editRequest.JeansInseam" class="form-control"></InputNumber>
             }
             else
             {
                 <label for="sizeFormInput">Size</label>
-                <InputSelect @bind-Value="ClothingItem.ShirtSize" class="form-control">
+                <InputSelect @bind-Value="_editRequest.ShirtSize" class="form-control">
                     @foreach (var size in Enum.GetValues(typeof(ShirtSize)))
                     {
                         <option value="@size">@size</option>
@@ -46,14 +47,13 @@
             }
             <div class="form-group">
                 <label class="form-label">Color</label>
-                <InputText @bind-Value="ClothingItem.Color" class="form-control"></InputText>
-                <ValidationMessage For="() => ClothingItem.Color"></ValidationMessage>
+                <InputText @bind-Value="_editRequest.Color" class="form-control"></InputText>
+                <ValidationMessage For="() => _editRequest.Color"></ValidationMessage>
             </div>
             <div class="form-group">
                 <label class="form-label">Add Image</label><br/>
                 <small style="color: red">Image size cannot exceed 2 MB.</small><br/>
-                <InputFile accept=".png, .jpg, .jpeg" OnChange="@HandleFileSelection"
-                           @bind-Value="ClothingItem.ImagePath"></InputFile>
+                <InputFile accept=".png, .jpg, .jpeg" OnChange="@HandleFileSelection"></InputFile>
             </div>
             @if (_fileSizeTooLarge)
             {
@@ -64,7 +64,7 @@
             }
             <br/>
             <Button Color="ButtonColor.Secondary" @onclick="OnHideModalClick">Close</Button>
-            <button type="submit" class="btn btn-success">Submit</Button>
+            <button type="submit" class="btn btn-success">Submit</button>
         </EditForm>
     </BodyTemplate>
 </Modal>
@@ -76,12 +76,27 @@
     private IBrowserFile? _imagePath;
     private bool _fileSizeTooLarge;
 
-    [Parameter] public required ClothingItem ClothingItem { get; set; }
+    [Parameter] public required ClothingItemResponse ClothingItem { get; set; }
     [Parameter] public List<string>? ClothingCategory { get; set; }
-    [Parameter] public EventCallback<ClothingItem> Edit { get; set; }
+    [Parameter] public EventCallback<UpdateClothingItemRequest> Edit { get; set; }
+
+    private UpdateClothingItemRequest _editRequest = new();
 
     private async Task OnShowModalClick()
     {
+        _editRequest = new UpdateClothingItemRequest
+        {
+            Id = ClothingItem.Id,
+            Name = ClothingItem.Name,
+            Category = ClothingItem.Category,
+            Brand = ClothingItem.Brand,
+            ShirtSize = ClothingItem.ShirtSize,
+            ShoeSize = ClothingItem.ShoeSize,
+            JeansWaist = ClothingItem.JeansWaist,
+            JeansInseam = ClothingItem.JeansInseam,
+            Color = ClothingItem.Color,
+            ImagePath = ClothingItem.ImagePath
+        };
         await editModal.ShowAsync();
     }
 
@@ -106,16 +121,13 @@
         var buffer = new byte[file.Size];
         await file.OpenReadStream().ReadAsync(buffer);
 
-        ClothingItem.ImagePath = $"data:{file.ContentType};base64,{Convert.ToBase64String(buffer)}";
+        _editRequest.ImagePath = $"data:{file.ContentType};base64,{Convert.ToBase64String(buffer)}";
     }
 
     private async Task HandleValidSubmit(EditContext arg)
     {
-        // Pass the new model to the parent (WardrobeInventoryList.razor)
-        await Edit.InvokeAsync(ClothingItem);
-
+        await Edit.InvokeAsync(_editRequest);
         await OnHideModalClick();
     }
-
 
 }

@@ -23,7 +23,7 @@ else
                                            Add="AddClothingItem"/>
         </div>
         <div class="card-body p-0">
-            <Grid TItem="ClothingItem"
+            <Grid TItem="ClothingItemResponse"
                   Data="@_allItems"
                   AllowFiltering="true"
                   AllowSorting="true"
@@ -32,30 +32,30 @@ else
                   Class="table table-hover mb-0"
                   Responsive="true">
 
-                <GridColumn TItem="ClothingItem" HeaderText="" Filterable="false" Sortable="false"
+                <GridColumn TItem="ClothingItemResponse" HeaderText="" Filterable="false" Sortable="false"
                             TextAlignment="Alignment.Center" HeaderTextAlignment="Alignment.Center">
                     <img src="@context.ImagePath" alt="" style="width: 5rem; height: 5rem"/>
                 </GridColumn>
 
-                <GridColumn TItem="ClothingItem" HeaderText="Name" PropertyName="Name"
+                <GridColumn TItem="ClothingItemResponse" HeaderText="Name" PropertyName="Name"
                             SortKeySelector="item => item.Name" TextAlignment="Alignment.Center"
                             HeaderTextAlignment="Alignment.Center">
                     @context.Name
                 </GridColumn>
 
-                <GridColumn TItem="ClothingItem" HeaderText="Category" PropertyName="Category"
+                <GridColumn TItem="ClothingItemResponse" HeaderText="Category" PropertyName="Category"
                             SortKeySelector="item => item.Category.ToString()" TextAlignment="Alignment.Center"
                             HeaderTextAlignment="Alignment.Center">
                     @context.Category
                 </GridColumn>
 
-                <GridColumn TItem="ClothingItem" HeaderText="Brand" PropertyName="Brand"
+                <GridColumn TItem="ClothingItemResponse" HeaderText="Brand" PropertyName="Brand"
                             SortKeySelector="item => item.Brand" TextAlignment="Alignment.Center"
                             HeaderTextAlignment="Alignment.Center">
                     @context.Brand
                 </GridColumn>
 
-                <GridColumn TItem="ClothingItem" HeaderText="Size" Filterable="false" Sortable="false"
+                <GridColumn TItem="ClothingItemResponse" HeaderText="Size" Filterable="false" Sortable="false"
                             TextAlignment="Alignment.Center" HeaderTextAlignment="Alignment.Center">
                     @if (context.Category == ClothingCategory.Sneakers || context.Category == ClothingCategory.Boots)
                     {
@@ -71,13 +71,13 @@ else
                     }
                 </GridColumn>
 
-                <GridColumn TItem="ClothingItem" HeaderText="Color" PropertyName="Color"
+                <GridColumn TItem="ClothingItemResponse" HeaderText="Color" PropertyName="Color"
                             SortKeySelector="item => item.Color" TextAlignment="Alignment.Center"
                             HeaderTextAlignment="Alignment.Center">
                     @context.Color
                 </GridColumn>
 
-                <GridColumn TItem="ClothingItem" HeaderText="Actions" Filterable="false" Sortable="false"
+                <GridColumn TItem="ClothingItemResponse" HeaderText="Actions" Filterable="false" Sortable="false"
                             TextAlignment="Alignment.Center" HeaderTextAlignment="Alignment.Center" Class="w-10">
                     <EditClothingItemModalComponent ClothingCategory="@_categories"
                                                     Edit="EditClothingItem"
