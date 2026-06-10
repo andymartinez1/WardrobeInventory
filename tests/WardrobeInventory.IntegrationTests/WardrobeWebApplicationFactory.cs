@@ -9,6 +9,8 @@ namespace WardrobeInventory.IntegrationTests;
 public class WardrobeWebApplicationFactory<TProgram> : WebApplicationFactory<TProgram>
     where TProgram : class
 {
+    private readonly string _databaseName = $"IntegrationTestDb_{Guid.NewGuid()}";
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.ConfigureServices(services =>
@@ -24,7 +26,7 @@ public class WardrobeWebApplicationFactory<TProgram> : WebApplicationFactory<TPr
 
             services.AddDbContext<WardrobeDbContext>(options =>
             {
-                options.UseInMemoryDatabase("IntegrationTestDb");
+                options.UseInMemoryDatabase(_databaseName);
             });
         });
 

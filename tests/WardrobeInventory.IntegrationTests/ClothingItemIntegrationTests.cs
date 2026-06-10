@@ -2,6 +2,7 @@
 using WardrobeInventory.Data;
 using WardrobeInventory.Models;
 using WardrobeInventory.ServiceContracts;
+using WardrobeInventory.ServiceContracts.DTOs;
 
 namespace WardrobeInventory.IntegrationTests;
 
@@ -46,7 +47,7 @@ public class ClothingItemIntegrationTests
     public async Task AddAndRetrieveClothingItem_ShouldWorkInIntegratedEnvironment()
     {
         // Arrange
-        var item = new ClothingItem
+        var request = new AddClothingItemRequest
         {
             Name = "Integration Test Jacket",
             Category = ClothingCategory.Jackets,
@@ -55,7 +56,7 @@ public class ClothingItemIntegrationTests
         };
 
         // Act
-        await _service.AddClothingItemAsync(item);
+        await _service.AddClothingItemAsync(request);
         var items = await _service.GetAllClothingItemsAsync();
 
         // Assert
@@ -67,14 +68,14 @@ public class ClothingItemIntegrationTests
     public async Task DeleteClothingItem_ShouldRemoveFromDatabase()
     {
         // Arrange
-        var item = new ClothingItem
+        var request = new AddClothingItemRequest
         {
             Name = "To Delete",
             Category = ClothingCategory.Shorts,
             Brand = "Brand",
             Color = "Red"
         };
-        await _service.AddClothingItemAsync(item);
+        await _service.AddClothingItemAsync(request);
         var addedItem = (await _service.GetAllClothingItemsAsync()).First();
 
         // Act
