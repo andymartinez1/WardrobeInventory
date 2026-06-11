@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WardrobeInventory.Data;
 using WardrobeInventory.Models;
+using WardrobeInventory.ServiceContracts.DTOs;
 using WardrobeInventory.Services;
 
 namespace WardrobeInventory.Tests;
@@ -8,14 +9,11 @@ namespace WardrobeInventory.Tests;
 [TestFixture]
 public class ClothingItemServiceTests
 {
-    private WardrobeDbContext _context;
-    private ClothingItemService _service;
-
     [SetUp]
     public void Setup()
     {
         var options = new DbContextOptionsBuilder<WardrobeDbContext>()
-            .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
             .Options;
 
         _context = new WardrobeDbContext(options);
@@ -28,20 +26,23 @@ public class ClothingItemServiceTests
         _context.Dispose();
     }
 
+    private WardrobeDbContext _context;
+    private ClothingItemService _service;
+
     [Test]
     public async Task AddClothingItemAsync_ShouldAddItemToDatabase()
     {
         // Arrange
-        var item = new ClothingItem
+        var request = new AddClothingItemRequest
         {
             Name = "Test Shirt",
             Category = ClothingCategory.Shirts,
             Brand = "Test Brand",
-            Color = "Blue",
+            Color = "Blue"
         };
 
         // Act
-        await _service.AddClothingItemAsync(item);
+        await _service.AddClothingItemAsync(request);
 
         // Assert
         var savedItem = await _context.Items.FirstOrDefaultAsync();
@@ -58,7 +59,7 @@ public class ClothingItemServiceTests
             {
                 Name = "Item 1",
                 Brand = "B1",
-                Color = "C1",
+                Color = "C1"
             }
         );
         _context.Items.Add(
@@ -66,7 +67,7 @@ public class ClothingItemServiceTests
             {
                 Name = "Item 2",
                 Brand = "B2",
-                Color = "C2",
+                Color = "C2"
             }
         );
         await _context.SaveChangesAsync();
@@ -86,7 +87,7 @@ public class ClothingItemServiceTests
         {
             Name = "Find Me",
             Brand = "B1",
-            Color = "C1",
+            Color = "C1"
         };
         _context.Items.Add(item);
         await _context.SaveChangesAsync();
@@ -107,14 +108,21 @@ public class ClothingItemServiceTests
         {
             Name = "Old Name",
             Brand = "B1",
-            Color = "C1",
+            Color = "C1"
         };
         _context.Items.Add(item);
         await _context.SaveChangesAsync();
 
+        var request = new UpdateClothingItemRequest
+        {
+            Id = item.Id,
+            Name = "New Name",
+            Brand = item.Brand,
+            Color = item.Color
+        };
+
         // Act
-        item.Name = "New Name";
-        await _service.UpdateClothingItemAsync(item);
+        await _service.UpdateClothingItemAsync(request);
 
         // Assert
         var updatedItem = await _context.Items.FindAsync(item.Id);
@@ -129,7 +137,7 @@ public class ClothingItemServiceTests
         {
             Name = "Delete Me",
             Brand = "B1",
-            Color = "C1",
+            Color = "C1"
         };
         _context.Items.Add(item);
         await _context.SaveChangesAsync();
@@ -167,7 +175,7 @@ public class ClothingItemServiceTests
     public void DeleteClothingItemAsync_NonExistentId_ShouldThrowException()
     {
         // Act & Assert
-        Assert.ThrowsAsync<ArgumentNullException>(async () =>
+        Assert.ThrowsAsync<KeyNotFoundException>(async () =>
             await _service.DeleteClothingItemAsync(999)
         );
     }
