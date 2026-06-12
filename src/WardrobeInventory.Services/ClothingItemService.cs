@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using WardrobeInventory.Data;
 using WardrobeInventory.Models;
 using WardrobeInventory.ServiceContracts;
@@ -8,12 +9,15 @@ namespace WardrobeInventory.Services;
 
 public class ClothingItemService : IClothingItemService
 {
+    private readonly ILogger<ClothingItemService> _logger;
+
     // Removed the logger field
     private readonly WardrobeDbContext _wardrobeDbContext;
 
-    public ClothingItemService(WardrobeDbContext wardrobeDbContext)
+    public ClothingItemService(WardrobeDbContext wardrobeDbContext, ILogger<ClothingItemService> logger)
     {
         _wardrobeDbContext = wardrobeDbContext;
+        _logger = logger;
     }
 
     public async Task<ClothingItemResponse> AddClothingItemAsync(AddClothingItemRequest request)
@@ -22,8 +26,26 @@ public class ClothingItemService : IClothingItemService
 
         await _wardrobeDbContext.Items.AddAsync(item);
 
-        await _wardrobeDbContext.SaveChangesAsync();
+        try
+        {
+            await _wardrobeDbContext.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException ex)
+        {
+            _logger.LogWarning(ex, "Concurrency conflict while adding clothing item.");
+            return MapToResponse(item);
+        }
+        catch (DbUpdateException ex)
+        {
+            _logger.LogError(ex, "Database update failed while adding clothing item.");
+            return MapToResponse(item);
+        }
 
+        _logger.LogInformation(
+            "Clothing item with ID: {id} and Name: {name} added.",
+            item.Id,
+            item.Name
+        );
         return MapToResponse(item);
     }
 
@@ -51,8 +73,26 @@ public class ClothingItemService : IClothingItemService
 
         _wardrobeDbContext.Items.Update(item);
 
-        await _wardrobeDbContext.SaveChangesAsync();
+        try
+        {
+            await _wardrobeDbContext.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException ex)
+        {
+            _logger.LogWarning(ex, "Concurrency conflict while updating clothing item.");
+            return MapToResponse(item);
+        }
+        catch (DbUpdateException ex)
+        {
+            _logger.LogError(ex, "Database update failed while updating clothing item.");
+            return MapToResponse(item);
+        }
 
+        _logger.LogInformation(
+            "Clothing item with ID: {id} and Name: {name} updated.",
+            item.Id,
+            item.Name
+        );
         return MapToResponse(item);
     }
 
@@ -63,7 +103,26 @@ public class ClothingItemService : IClothingItemService
 
         _wardrobeDbContext.Items.Remove(item);
 
-        await _wardrobeDbContext.SaveChangesAsync();
+        try
+        {
+            await _wardrobeDbContext.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException ex)
+        {
+            _logger.LogWarning(ex, "Concurrency conflict while deleting clothing item.");
+            return;
+        }
+        catch (DbUpdateException ex)
+        {
+            _logger.LogError(ex, "Database update failed while deleting clothing item.");
+            return;
+        }
+
+        _logger.LogInformation(
+            "Clothing item with ID: {id} and Name: {name} deleted.",
+            item.Id,
+            item.Name
+        );
     }
 
     public List<string> GetClothingCategories()
