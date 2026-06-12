@@ -7,7 +7,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\WardrobeInventory.Data\WardrobeInventory.Data.csproj" />
+        <ProjectReference Include="..\WardrobeInventory.Data\WardrobeInventory.Data.csproj"/>
     </ItemGroup>
 
 </Project>

@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 using WardrobeInventory.Data;
 using WardrobeInventory.Models;
 using WardrobeInventory.ServiceContracts.DTOs;
@@ -17,7 +18,7 @@ public class ClothingItemServiceTests
             .Options;
 
         _context = new WardrobeDbContext(options);
-        _service = new ClothingItemService(_context);
+        _service = new ClothingItemService(_context, NullLogger<ClothingItemService>.Instance);
     }
 
     [TearDown]

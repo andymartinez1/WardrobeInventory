@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-
 using WardrobeInventory.Models;
 
 namespace WardrobeInventory.Data;
@@ -8,7 +7,9 @@ namespace WardrobeInventory.Data;
 public class WardrobeDbContext : DbContext
 {
     public WardrobeDbContext(DbContextOptions<WardrobeDbContext> options)
-        : base(options) { }
+        : base(options)
+    {
+    }
 
     public DbSet<ClothingItem> Items { get; set; }
 
@@ -24,5 +25,7 @@ public class WardrobeDbContext : DbContext
         }
     }
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder) { }
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+    }
 }

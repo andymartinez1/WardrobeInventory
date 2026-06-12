@@ -19,15 +19,9 @@ public class WardrobeWebApplicationFactory<TProgram> : WebApplicationFactory<TPr
                 d.ServiceType == typeof(DbContextOptions<WardrobeDbContext>)
             );
 
-            if (descriptor != null)
-            {
-                services.Remove(descriptor);
-            }
+            if (descriptor != null) services.Remove(descriptor);
 
-            services.AddDbContext<WardrobeDbContext>(options =>
-            {
-                options.UseInMemoryDatabase(_databaseName);
-            });
+            services.AddDbContext<WardrobeDbContext>(options => { options.UseInMemoryDatabase(_databaseName); });
         });
 
         builder.UseEnvironment("Development");

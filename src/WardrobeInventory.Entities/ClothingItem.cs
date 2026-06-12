@@ -5,18 +5,13 @@ namespace WardrobeInventory.Models;
 
 public class ClothingItem
 {
-    [Key]
-    public int Id { get; set; }
+    [Key] public int Id { get; set; }
 
-    [Required]
-    [MaxLength(30)]
-    public string Name { get; set; } = string.Empty;
+    [Required] [MaxLength(30)] public string Name { get; set; } = string.Empty;
 
     public ClothingCategory Category { get; set; }
 
-    [Required]
-    [MaxLength(30)]
-    public string Brand { get; set; } = string.Empty;
+    [Required] [MaxLength(30)] public string Brand { get; set; } = string.Empty;
 
     public ShirtSize? ShirtSize { get; set; }
 
@@ -28,9 +23,7 @@ public class ClothingItem
 
     public int? JeansInseam { get; set; }
 
-    [Required]
-    [MaxLength(20)]
-    public string Color { get; set; } = string.Empty;
+    [Required] [MaxLength(20)] public string Color { get; set; } = string.Empty;
 
     public string? ImagePath { get; set; } = string.Empty;
 }
@@ -45,7 +38,7 @@ public enum ClothingCategory
     Hoodies,
     Boots,
     Sneakers,
-    Hats,
+    Hats
 }
 
 public enum ShirtSize
@@ -54,5 +47,5 @@ public enum ShirtSize
     M,
     L,
     XL,
-    XXL,
+    XXL
 }
