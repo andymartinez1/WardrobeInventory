@@ -44,6 +44,16 @@ public class ClothingItemIntegrationTests
     private WardrobeDbContext _context;
 
     [Test]
+    public async Task HomePage_ShouldRenderInventoryAndLoadBlazor()
+    {
+        using var client = _factory.CreateClient();
+        var html = await client.GetStringAsync("/");
+
+        Assert.That(html, Does.Contain("Wardrobe Inventory"));
+        Assert.That(html, Does.Contain("_framework/blazor.web"));
+    }
+
+    [Test]
     public async Task AddAndRetrieveClothingItem_ShouldWorkInIntegratedEnvironment()
     {
         // Arrange

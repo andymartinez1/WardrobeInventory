@@ -127,6 +127,7 @@ public class ClothingItemServiceTests
 
         // Assert
         var updatedItem = await _context.Items.FindAsync(item.Id);
+        Assert.That(updatedItem, Is.Not.Null);
         Assert.That(updatedItem.Name, Is.EqualTo("New Name"));
     }
 

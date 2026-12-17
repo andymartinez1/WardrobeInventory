@@ -1,6 +1,6 @@
 # Wardrobe Inventory
 
-A full-featured wardrobe inventory web app built with **ASP.NET Blazor** and **.NET 10** that helps you catalog and manage your clothing collection in a clean, modern UI. The app provides a streamlined workflow for adding items, updating details, uploading images, and browsing your wardrobe efficiently—making it easy to stay organized and quickly find what you own.
+A wardrobe inventory web app built with **ASP.NET Core Blazor** and **.NET 11**. Add clothing items, update details, upload images, and browse your wardrobe by category.
 
 ![home.png](docs/images/home.png)
 
@@ -20,13 +20,12 @@ A full-featured wardrobe inventory web app built with **ASP.NET Blazor** and **.
 
 ### Prerequisites
 
-- .NET 10
-- MSSQL Local Database
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0). Run `dotnet --version` from the repository root to check which SDK is active.
+- SQL Server LocalDB or another SQL Server instance
 
 ### Configuration
 
-- Update connection strings and environment-specific settings in:
-  - appsettings.json
+Check the `DefaultConnection` connection string in `src/WardrobeInventory.Web/appsettings.json` before applying migrations.
 
 ### Running the App
 
@@ -42,28 +41,32 @@ A full-featured wardrobe inventory web app built with **ASP.NET Blazor** and **.
    cd Wardrobe-Inventory
    ```
 
-3. **Restore dependencies:**
+3. Restore packages and the repository's EF Core 11 command-line tool.
 
    ```bash
    dotnet restore
+   dotnet tool restore
    ```
 
-4. Update the database
+4. Apply the database migrations.
 
    ```bash
-   dotnet ef database update
+   dotnet ef database update --project src/WardrobeInventory.Data --startup-project src/WardrobeInventory.Web
    ```
 
-5. Build and run the app:
+5. Build and run the app.
+
    ```bash
    dotnet build
-   dotnet run
+   dotnet run --project src/WardrobeInventory.Web
    ```
+
+Run `dotnet test` from the repository root to run the unit and integration tests. They use in-memory databases and can run without SQL Server.
 
 ## Tech Stack
 
 - **ASP.NET Blazor** — Component-based UI framework for building interactive web apps with C# (Blazor Server/WebAssembly patterns).
-- **.NET 10** — Runtime and SDK used for the application backend, DI, configuration, logging, and overall project tooling.
+- **.NET 11** — Runtime and SDK for the application and tests.
 - **Microsoft SQL Server LocalDB** — Lightweight SQL Server instance for local development; used to persist wardrobe items, categories, and metadata.
 - **Blazor Bootstrap** — Bootstrap-based UI components for Blazor (modals, forms, buttons, tables) to build a clean, responsive interface quickly.
 - **QuickGrid** — High-performance Blazor grid component used for displaying and interacting with tabular data (sorting/paging scenarios).

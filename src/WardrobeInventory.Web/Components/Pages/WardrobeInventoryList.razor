@@ -4,6 +4,7 @@
 @using WardrobeInventory.ServiceContracts
 @using WardrobeInventory.ServiceContracts.DTOs
 @inject NavigationManager NavigationManager
+@inject IClothingItemService ClothingItemService
 @rendermode InteractiveServer
 
 <br/>
@@ -92,7 +93,6 @@ else
 }
 
 @code {
-    [Inject] public IClothingItemService ClothingItemService { get; set; }
     private bool IsLoading { get; set; } = true;
 
     private List<string> _categories = new();
